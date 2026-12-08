@@ -25,14 +25,30 @@
       font-size: 32px;
       font-weight: normal;
       color: #40334D;
-      margin-bottom: 10px;
+      white-space: nowrap;
     }
 
     p {
       font-size: 16px;
-      font-weight: normal;
       color: #40334D;
-      margin-top: 0;
+      opacity: 0;
+      animation: appear 1s ease forwards;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes appear {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .cursor {
+      display: inline-block;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
     }
   </style>
 </head>
@@ -40,9 +56,28 @@
 <body>
 
   <div class="message">
-    <h1>I miss you.</h1>
+    <h1>
+      <span id="typing"></span><span class="cursor">|</span>
+    </h1>
     <p>(call me)</p>
   </div>
+
+  <script>
+    const text = "I miss you.";
+    let index = 0;
+
+    function typeText() {
+      if (index < text.length) {
+        document.getElementById("typing").textContent += text[index];
+        index++;
+        setTimeout(typeText, 180);
+      } else {
+        document.querySelector(".cursor").style.display = "none";
+      }
+    }
+
+    setTimeout(typeText, 500);
+  </script>
 
 </body>
 </html>
